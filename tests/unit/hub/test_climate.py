@@ -47,13 +47,13 @@ class TestTRVClimate:
         self.device.range_control_temperature = [5.0, 30.0]
         assert self.climate.max_temp == 30.0
 
-    def test_current_temperature(self):
+    def test_native_current_temperature(self):
         self.device.temperature = 20.1
-        assert self.climate.current_temperature == 20.1
+        assert self.climate.native_current_temperature == 20.1
 
-    def test_target_temperature(self):
+    def test_native_target_temperature(self):
         self.device.target_temperature = 22.0
-        assert self.climate.target_temperature == 22.0
+        assert self.climate.native_target_temperature == 22.0
 
     @pytest.mark.parametrize(
         "trv_temperature_unit, expected_unit_of_temperature",
@@ -62,13 +62,13 @@ class TestTRVClimate:
             (TemperatureUnit.FAHRENHEIT, UnitOfTemperature.FAHRENHEIT),
         ],
     )
-    def test_temperature_unit(
+    def test_native_temperature_unit(
         self,
         trv_temperature_unit: TemperatureUnit,
         expected_unit_of_temperature: UnitOfTemperature,
     ):
         self.device.temperature_unit = trv_temperature_unit
-        assert self.climate.temperature_unit == expected_unit_of_temperature
+        assert self.climate.native_temperature_unit == expected_unit_of_temperature
 
     @pytest.mark.parametrize(
         "trv_state, expected_hvac_mode",

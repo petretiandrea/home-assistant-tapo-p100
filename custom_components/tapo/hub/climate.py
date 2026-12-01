@@ -56,21 +56,27 @@ class TRVClimate(CoordinatedTapoEntity, ClimateEntity):
         return self.device.range_control_temperature[1]
 
     @property
-    def current_temperature(self) -> float | None:
+    def native_current_temperature(self) -> float | None:
         return self.device.temperature
 
     @property
-    def target_temperature(self) -> float | None:
+    def native_target_temperature(self) -> float | None:
         return self.device.target_temperature
 
     @property
-    def temperature_unit(self) -> Optional[str]:
+    def native_temperature_unit(self) -> Optional[str]:
         if self.device.temperature_unit == TemperatureUnit.CELSIUS:
             return UnitOfTemperature.CELSIUS
         elif self.device.temperature_unit == TemperatureUnit.FAHRENHEIT:
             return UnitOfTemperature.FAHRENHEIT
         else:
             return None
+
+    if not hasattr(ClimateEntity, "native_temperature_unit"):
+        # Backwards compatibility for Home Assistant < 2026.11
+        current_temperature = native_current_temperature
+        target_temperature = native_target_temperature
+        temperature_unit = native_temperature_unit
 
     @property
     def hvac_mode(self) -> HVACMode | None:
